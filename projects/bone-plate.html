@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Large Fragment Bone Plate Optimization | Theekshana Senanayaka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 antialiased transition-colors duration-200">
+
+  <div class="max-w-4xl mx-auto px-6 pt-6 flex justify-between items-center">
+    <a href="../index.html#projects" class="inline-flex items-center gap-2 text-sm font-medium text-cyan-600 dark:text-cyan-400 hover:opacity-80 transition">
+      <i class="fa-solid fa-arrow-left"></i> Back to Projects
+    </a>
+    <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+      <i id="theme-icon" class="fa-solid fa-sun"></i>
+    </button>
+  </div>
+
+  <main class="max-w-4xl mx-auto px-6 py-10 space-y-12">
+
+    <header class="space-y-4">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">
+        <span>Orthopedic Biomechanics</span>
+        <span>&bull;</span>
+        <span>Best Oral Presentation Award – SLOA 2025</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
+        Finite Element Analysis and Optimization of a Limited Contact Large Fragment Bone Plate
+      </h1>
+      <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
+        Structural optimization and surgical grade SS316L fabrication of a femoral fracture fixation plate designed to mitigate stress concentrations around screw holes and fracture bridging segments.
+      </p>
+    </header>
+
+    <section class="space-y-6">
+      <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-900">
+        <img src="../assets/projects/bone-plate.jpg" alt="Optimized Large Fragment Bone Plate"
+             onerror="this.src='https://placehold.co/1280x720/0f172a/38bdf8?text=Hero+Image:+Optimized+Limited-Contact+Bone+Plate+CAD+%26+FEA'"
+             class="w-full max-h-[460px] object-cover" />
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="md:col-span-2 space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">1. Biomechanical Problem & Design Modifications</h2>
+        <p>
+          In complex femoral fractures and pathologic bone lesions, conventional Locking Compression Plates (LCP) and Limited Contact LCPs (LC LCP) experience localized stress concentrations at empty screw holes over the fracture gap, plate screw junctions, and abrupt plate ends, increasing fatigue failure risk.
+        </p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Bridged Fracture Span:</strong> Eliminated the central screw hole directly over the high stress fracture bridging segment to improve load sharing and fatigue resistance.</li>
+          <li><strong>Tapered Conical Plate Ends:</strong> Redesigned the plate extremities with a tapered conical profile to smooth stiffness transitions and reduce stress risers at the bone implant interface.</li>
+          <li><strong>Clinical Fabrication:</strong> Manufactured the optimized geometry in surgical grade SS316L stainless steel in collaboration with Gunarathne Surgical (Pvt) Ltd, achieving clinical tolerances and surface finish.</li>
+        </ul>
+
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">2. Finite Element Analysis Results</h2>
+        <p>
+          Comparative static structural FEA simulations were conducted in ANSYS across six loading conditions and screw configurations, including 7,800 N axial compression under mixed cortical and locking screw fixation. The optimized plate exhibited the lowest overall deformation and reduced peak von Mises stress to 108.02 MPa, compared to 123.27 MPa in a standard LCP and 172.56 MPa in a conventional LC LCP, while distributing stress more uniformly along the plate body.
+        </p>
+      </div>
+
+      <aside class="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 h-fit space-y-5 shadow-sm dark:shadow-none">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">FEA Comparison (7,800 N)</h3>
+        <div class="space-y-3 text-xs">
+          <div>
+            <span class="text-slate-500 block">Standard LCP Peak Stress</span>
+            <span class="text-slate-900 dark:text-slate-200 font-medium">123.27 MPa</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Conventional LC LCP Peak Stress</span>
+            <span class="text-slate-900 dark:text-slate-200 font-medium">172.56 MPa</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Optimized Plate Peak Stress</span>
+            <span class="text-cyan-600 dark:text-cyan-400 font-bold">108.02 MPa (Lowest)</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Material & Manufacturing</span>
+            <span class="text-slate-900 dark:text-slate-200 font-medium">Surgical Grade SS316L</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white">FEA Stress & Deformation Comparison</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <img src="../assets/projects/bone-plate-stress.jpg" alt="Von Mises Stress Distribution"
+               onerror="this.src='https://placehold.co/800x500/0f172a/94a3b8?text=Figure+1:+Von+Mises+Stress+Comparison+(7800+N)'"
+               class="w-full h-52 object-contain bg-white p-2" />
+          <p class="p-3 text-xs text-slate-600 dark:text-slate-400">Von Mises stress comparison under 7,800 N axial compression showing reduced stress concentration in the optimized plate.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <img src="../assets/projects/bone-plate-deform.jpg" alt="Total Deformation Comparison"
+               onerror="this.src='https://placehold.co/800x500/0f172a/94a3b8?text=Figure+2:+Total+Deformation+Distribution'"
+               class="w-full h-52 object-contain bg-white p-2" />
+          <p class="p-3 text-xs text-slate-600 dark:text-slate-400">Deformation distribution across Normal LCP, Limited Contact LCP, and the Optimized Design.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4 border-t border-slate-200 dark:border-slate-800 pt-8">
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white">Related Publications, Presentations & Awards</h2>
+      <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+        <li class="p-4 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+          <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase">Best Oral Presentation Award &bull; SLOA 2025</span>
+          <p class="font-medium text-slate-900 dark:text-white mt-1">
+            S. A. T. Senanayaka, M. P. Abeysinghe, M. R. Illeperuma, and P. C. I. Wijesinghe, "Finite Element Analysis of a Newly Designed Limited Contact Large Fragment Plate for Complex Femoral Fractures and Pathologic Bone Lesions," presented at the <em>Sri Lanka Orthopaedic Association (SLOA) Annual Academic Sessions</em>, Colombo, 2025.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-900 py-8 text-center text-xs text-slate-500">
+    &copy; 2026 S. A. Theekshana Senanayaka.
+  </footer>
+
+  <script>
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    if (localStorage.getItem('theme') === 'light') { htmlEl.classList.remove('dark'); themeIcon.className = 'fa-solid fa-moon'; }
+    toggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      themeIcon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>

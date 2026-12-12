@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mTera Amphibious Multi Terrain Robot | Theekshana Senanayaka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 antialiased transition-colors duration-200">
+
+  <div class="max-w-4xl mx-auto px-6 pt-6 flex justify-between items-center">
+    <a href="../index.html#projects" class="inline-flex items-center gap-2 text-sm font-medium text-cyan-600 dark:text-cyan-400 hover:opacity-80 transition">
+      <i class="fa-solid fa-arrow-left"></i> Back to Projects
+    </a>
+    <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+      <i id="theme-icon" class="fa-solid fa-moon"></i>
+    </button>
+  </div>
+
+  <main class="max-w-4xl mx-auto px-6 py-10 space-y-12">
+
+    <header class="space-y-4">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">
+        <span>Field & Underwater Robotics</span>
+        <span>&bull;</span>
+        <span>STI Gigaku / ICATC / iMERS 2026</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
+        mTera: Amphibious Multi Terrain Robot with Active Four Bar Suspension
+      </h1>
+      <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
+        Design, kinematic and structural optimization, hydrodynamic analysis, and experimental prototyping of a wheel legged amphibious mobile robot with shock attenuated IMU state estimation.
+      </p>
+    </header>
+
+    <!-- Main Hero Photo -->
+    <section class="space-y-6">
+      <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-900">
+        <img src="../assets/projects/Fig_21_mTera_Prototype_Photo_1.png" alt="mTera Amphibious Multi Terrain Robot Prototype"
+             onerror="this.src='https://placehold.co/1280x720/0f172a/38bdf8?text=Hero+Photo:+mTera+Amphibious+Wheel-Legged+Prototype'"
+             class="w-full max-h-[460px] object-cover" />
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="md:col-span-2 space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">1. Mechanical & Suspension Optimization</h2>
+        <p>
+          To traverse uneven terrain and transition smoothly into water, mTera integrates four independently actuated wheel legs with a deployable underbody buoyant hull (2,779,000 mm<sup>3</sup> submerged displacement supporting up to 2.78 kg).
+        </p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Four Bar Active Suspension:</strong> Linkage dimensions (L1 = 39.74 mm, L2 = 44.74 mm, L3 = 50.00 mm) were optimized in MATLAB using a Genetic Algorithm to maximize vertical ground clearance across a 180&deg; servo input while maintaining actuator clearance.</li>
+          <li><strong>Multibody & Structural Analysis:</strong> MSC ADAMS simulations verified reduced holding torque compared to direct link actuation (peak suspension torque 0.404 Nm) and longitudinal/transverse slope stability. ANSYS topology optimization reduced mass across the aluminum chassis, wheel brackets, and servo arms.</li>
+          <li><strong>Hydrodynamic CFD Analysis:</strong> ANSYS Fluent simulations evaluated hull drag (C<sub>d</sub> = 0.115, 0.071 N drag at 0.2 m/s) and dual 45 mm propeller thrust (0.139 N per thruster at 1000 rpm, spaced 100 mm apart to prevent hydrodynamic interference).</li>
+        </ul>
+
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">2. Embedded Control & Impact Resilient State Estimation</h2>
+        <p>
+          Powered by a 12 V Li ion pack with MPPT solar charging and INA226 power telemetry, the onboard Raspberry Pi 4 streams live video via WebRTC (Google STUN) and exchanges telemetry over a cloud MQTT broker to a custom control dashboard. To maintain reliable chassis leveling over rough terrain without wheel encoders, a discrete Kalman filter with shock attenuated measurement covariance was implemented for IMU pitch estimation under high dynamic disturbances.
+        </p>
+      </div>
+
+      <aside class="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 h-fit space-y-5 shadow-sm dark:shadow-none">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">System Specifications</h3>
+        <div class="space-y-3 text-xs">
+          <div>
+            <span class="text-slate-500 block">Locomotion</span>
+            <span class="text-slate-900 dark:text-slate-200 font-medium">4x Skid Steer Wheel Legs + Dual Water Propellers</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Suspension</span>
+            <span class="text-slate-900 dark:text-slate-200 font-medium">GA Optimized 4 Bar Linkage (MG996 Servos)</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Compute & Sensors</span>
+            <span class="text-slate-900 dark:text-slate-200 font-medium">Raspberry Pi 4, MPU9250/6050 IMU, Neo 6M GPS, INA226</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Power System</span>
+            <span class="text-slate-900 dark:text-slate-200 font-medium">12 V 18650 Li ion (40 A BMS) + Solar MPPT</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Essential CAD, CFD & Architecture Figures -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white">Mechanical Design, CFD & Architecture Figures</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <img src="../assets/projects/Fig_06_mTera_Water_Mode_CAD.png" alt="Amphibious Water Locomotion Mode CAD"
+               class="w-full h-56 object-contain bg-white p-2" />
+          <p class="p-3 text-xs text-slate-600 dark:text-slate-400">Water locomotion configuration with raised wheel legs and deployed underbody buoyant hull.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <img src="../assets/projects/Fig_10_mTera_Propeller_CFD_Velocity.png" alt="ANSYS Fluent Propeller CFD Streamlines"
+               class="w-full h-56 object-contain bg-slate-900 p-2" />
+          <p class="p-3 text-xs text-slate-600 dark:text-slate-400">ANSYS Fluent hydrodynamic velocity streamlines for the 45 mm dual thruster propulsion system.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <img src="../assets/projects/Fig_13_mTera_Chassis_Optimized_CAD.png" alt="Topology Optimized Aluminum Chassis"
+               class="w-full h-56 object-contain bg-white p-2" />
+          <p class="p-3 text-xs text-slate-600 dark:text-slate-400">Weight reduced aluminum main frame refined through ANSYS structural topology optimization.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <img src="../assets/projects/Fig_20_mTera_MQTT_System_Architecture.png" alt="MQTT and WebRTC Telemetry Architecture"
+               class="w-full h-56 object-contain bg-white p-2" />
+          <p class="p-3 text-xs text-slate-600 dark:text-slate-400">Onboard Raspberry Pi 4 sensor fusion, cloud MQTT telemetry, and WebRTC video streaming pipeline.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4 border-t border-slate-200 dark:border-slate-800 pt-8">
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white">Related Publications & Presentations</h2>
+      <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+        <li class="p-4 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+          <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase">Conference Paper &bull; ICATC 2026</span>
+          <p class="font-medium text-slate-900 dark:text-white mt-1">
+            S. A. T. Senanayaka, Y. W. R. Amarasinghe, and W. A. D. M. Jayathilaka, "Impact Resilient Pitch Estimation for Multi Terrain Mobile Robots Under Extreme Dynamic Disturbances," in <em>International Conference on Advances in Technology and Computing (ICATC)</em>, 2026.
+          </p>
+        </li>
+        <li class="p-4 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+          <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase">International Conference Presentation &bull; Japan, 2026</span>
+          <p class="font-medium text-slate-900 dark:text-white mt-1">
+            S. A. T. Senanayaka, Y. W. R. Amarasinghe, W. A. D. M. Jayathilaka, T. Nakayama, and P. Welangalle, "Development, Kinematic Optimization, and Experimental Prototyping of an Amphibious Robot with Active Four Bar Suspension," presented at the <em>11th STI GIGAKU</em>, Nagaoka, Japan, 2026.
+          </p>
+        </li>
+        <li class="p-4 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+          <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase">Symposium Abstract &bull; iMERS 2026</span>
+          <p class="font-medium text-slate-900 dark:text-white mt-1">
+            S. A. T. Senanayaka, Y. W. R. Amarasinghe, and W. A. D. M. Jayathilaka, "Evaluation of Shock Attenuated IMU State Feedback for Active Chassis Leveling in Rough Terrain Robots," accepted at the <em>International Mechanical Engineering Research Symposium (iMERS)</em>, 2026.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-900 py-8 text-center text-xs text-slate-500">
+    &copy; 2026 S. A. Theekshana Senanayaka.
+  </footer>
+
+  <script>
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    if (localStorage.getItem('theme') === 'dark') {
+      htmlEl.classList.add('dark');
+      themeIcon.className = 'fa-solid fa-sun';
+    }
+    toggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      themeIcon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
