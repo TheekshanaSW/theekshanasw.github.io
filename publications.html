@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,7 +23,7 @@
       <i class="fa-solid fa-arrow-left"></i> Back to Home
     </a>
     <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition shadow-sm dark:shadow-none">
-      <i id="theme-icon" class="fa-solid fa-sun"></i>
+      <i id="theme-icon" class="fa-solid fa-moon"></i>
     </button>
   </div>
 
@@ -252,9 +252,9 @@
     const toggleBtn = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
 
-    if (localStorage.getItem('theme') === 'light') {
-      htmlEl.classList.remove('dark');
-      themeIcon.className = 'fa-solid fa-moon';
+    if (localStorage.getItem('theme') === 'dark') {
+      htmlEl.classList.add('dark');
+      themeIcon.className = 'fa-solid fa-sun';
     }
 
     toggleBtn.addEventListener('click', () => {
