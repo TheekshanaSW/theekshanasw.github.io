@@ -65,7 +65,7 @@
 
         <h2 class="text-xl font-bold text-slate-900 dark:text-white">2. Mechanical Design & Optimization</h2>
         <ul class="list-disc pl-5 space-y-2">
-          <li><strong>Coaxial 3 RRR Spherical Parallel Mechanism:</strong> Optimized via Genetic Algorithm in MATLAB (&alpha;<sub>1</sub> = 64.28&deg;, &alpha;<sub>2</sub> = 105.68&deg;, &beta; = 63.50&deg;, RCM offset d = 0.25 m), achieving full workspace coverage across 343 sampled orientations with a mean Jacobian condition number of 8.31.</li>
+          <li><strong>Coaxial 3 RRR Spherical Parallel Mechanism:</strong> Linkage angles (64.28&deg; proximal link, 105.68&deg; distal link, and 63.50&deg; moving platform geometry) were optimized via Genetic Algorithm in MATLAB to provide a 250 mm RCM clearance offset above the base, covering all 343 sampled workspace orientations while avoiding singular configurations.</li>
           <li><strong>Dynamic Sizing & Transmission:</strong> MSC ADAMS multibody dynamics identified a peak shoulder torque of 8.30 Nm, leading to a 1:14 planetary gearbox and 1:2 HTD 3M synchronous belt transmission on NEMA 17 actuators.</li>
           <li><strong>Axial Feed Mechanism:</strong> A compact micro stepper leadscrew actuator provides linear camera insertion along the trocar axis without disturbing the RCM point.</li>
         </ul>

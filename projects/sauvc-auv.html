@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,7 +16,7 @@
       <i class="fa-solid fa-arrow-left"></i> Back to Projects
     </a>
     <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-      <i id="theme-icon" class="fa-solid fa-sun"></i>
+      <i id="theme-icon" class="fa-solid fa-moon"></i>
     </button>
   </div>
 
@@ -24,24 +24,28 @@
 
     <header class="space-y-4">
       <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">
-        <span>Underwater Robotics</span>
+        <span>Field & Underwater Robotics</span>
         <span>&bull;</span>
-        <span>SAUVC Singapore (2024 & 2025)</span>
+        <span>SAUVC Singapore (6th Place, 2025)</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
-        Autonomous Underwater Vehicle (AUV) Development – Team Diyakawa
+        Autonomous Underwater Vehicle (AUV) – Team Diyakawa
       </h1>
       <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
-        Electronic system architecture, power distribution, embedded thruster control, and underwater sensor integration for the Singapore Autonomous Underwater Vehicle Challenge.
+        Design and integration of the onboard power distribution, embedded thruster control, and underwater sensor electronics for the University of Moratuwa competition AUV at the Singapore Autonomous Underwater Vehicle Challenge.
       </p>
     </header>
 
-    <section class="space-y-6">
-      <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-900">
-        <img src="../assets/projects/sauvc-auv.jpg" alt="Team Diyakawa AUV"
-             onerror="this.src='https://placehold.co/1280x720/0f172a/38bdf8?text=Hero+Photo:+Team+Diyakawa+AUV+at+SAUVC+Singapore'"
-             class="w-full max-h-[460px] object-cover" />
+    <!-- Main Hero Photo -->
+    <section class="space-y-4">
+      <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <img src="../assets/projects/sauvc-auv.jpg" alt="Team Diyakawa AUV at SAUVC Singapore"
+             onerror="this.src='https://placehold.co/1280x720/0f172a/38bdf8?text=Team+Diyakawa+AUV+-+SAUVC+Singapore'"
+             class="w-full max-h-[500px] object-contain mx-auto" />
       </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 text-center">
+        Team Diyakawa representing the University of Moratuwa at the Singapore Autonomous Underwater Vehicle Challenge (SAUVC), achieving 6th place overall in 2025.
+      </p>
     </section>
 
     <section class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -78,36 +82,6 @@
       </aside>
     </section>
 
-    <section class="space-y-4">
-      <h2 class="text-xl font-bold text-slate-900 dark:text-white">Electronics & Pool Testing Gallery</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-          <img src="../assets/projects/sauvc-electronics.jpg" alt="AUV Internal Electronics Rack"
-               onerror="this.src='https://placehold.co/800x500/0f172a/94a3b8?text=Figure+1:+Internal+Electronics+%26+Power+Rack'"
-               class="w-full h-52 object-cover" />
-          <p class="p-3 text-xs text-slate-600 dark:text-slate-400">Waterproof hull electronics rack housing power distribution, ESCs, and embedded control boards.</p>
-        </div>
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-          <img src="../assets/projects/sauvc-pool.jpg" alt="Autonomous Pool Trial"
-               onerror="this.src='https://placehold.co/800x500/0f172a/94a3b8?text=Figure+2:+Autonomous+Underwater+Pool+Trials'"
-               class="w-full h-52 object-cover" />
-          <p class="p-3 text-xs text-slate-600 dark:text-slate-400">Autonomous navigation and depth stabilization trials during competition runs.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="space-y-4 border-t border-slate-200 dark:border-slate-800 pt-8">
-      <h2 class="text-xl font-bold text-slate-900 dark:text-white">Recognition & Competition Record</h2>
-      <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
-        <li class="p-4 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
-          <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase">International Robotics Competition &bull; 2024 & 2025</span>
-          <p class="font-medium text-slate-900 dark:text-white mt-1">
-            Team Diyakawa (University of Moratuwa) — 6th Place Overall (2025) and 11th Place Overall (2024), Singapore Autonomous Underwater Vehicle Challenge (SAUVC), IEEE Oceanic Engineering Society.
-          </p>
-        </li>
-      </ul>
-    </section>
-
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-900 py-8 text-center text-xs text-slate-500">
@@ -118,7 +92,7 @@
     const htmlEl = document.documentElement;
     const toggleBtn = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
-    if (localStorage.getItem('theme') === 'light') { htmlEl.classList.remove('dark'); themeIcon.className = 'fa-solid fa-moon'; }
+    if (localStorage.getItem('theme') === 'dark') { htmlEl.classList.add('dark'); themeIcon.className = 'fa-solid fa-sun'; }
     toggleBtn.addEventListener('click', () => {
       htmlEl.classList.toggle('dark');
       const isDark = htmlEl.classList.contains('dark');

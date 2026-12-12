@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,7 +16,7 @@
       <i class="fa-solid fa-arrow-left"></i> Back to Projects
     </a>
     <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-      <i id="theme-icon" class="fa-solid fa-sun"></i>
+      <i id="theme-icon" class="fa-solid fa-moon"></i>
     </button>
   </div>
 
@@ -36,10 +36,11 @@
       </p>
     </header>
 
+    <!-- Main Hero Image (Original mems-sensor.jpg) -->
     <section class="space-y-6">
       <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-900">
-        <img src="../assets/projects/mems-sensor.jpg" alt="Coaxial MEMS Capacitive Tactile Sensor"
-             onerror="this.src='https://placehold.co/1280x720/0f172a/38bdf8?text=Hero+Image:+Coaxial+MEMS+Tactile+Sensor+%26+COMSOL+FEA'"
+        <img src="../assets/projects/mems-sensor.jpg" alt="Differential Capacitive MEMS Tactile Sensor"
+             onerror="this.src='https://placehold.co/1280x720/0f172a/38bdf8?text=Hero+Image:+MEMS+Tactile+Sensor+%26+Arterial+Modeling'"
              class="w-full max-h-[460px] object-cover" />
       </div>
     </section>
@@ -51,7 +52,7 @@
           While angiography, IVUS, and OCT visualize luminal geometry, they do not directly measure local arterial wall stiffness. Using Sneddon’s flat punch indentation model (tip radius R = 50 &mu;m, Poisson’s ratio &nu; = 0.5), intimal contact mechanics were benchmarked across healthy intima (50 kPa, stiffness 6.67 N/m), fibrotic cap (100–150 kPa, 13.3–20.0 N/m), and calcified plaque (200 kPa, 26.67 N/m), establishing a 100.0 &mu;N force contrast at 5 &mu;m indentation depth.
         </p>
 
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">2. MEMS Architecture & Topology Comparison</h2>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">2. MEMS Architecture & Topology Optimization</h2>
         <ul class="list-disc pl-5 space-y-2">
           <li><strong>Coaxial Probe Design:</strong> Comprises a fixed outer reference ring that establishes a zero datum on the tissue surface and a suspended central sensing pin (100 &mu;m diameter, 10 &mu;m initial air gap) that retracts proportionally to local tissue stiffness.</li>
           <li><strong>Spring Topology Optimization:</strong> Four single crystal silicon suspension geometries were evaluated in COMSOL Multiphysics 6.3 under coupled Solid Mechanics and Electrostatics physics. The Serpentine Suspension (Design 3) achieved a vertical stiffness of 6.74 N/m—closely matching the 6.67 N/m healthy tissue impedance target—while maintaining a lateral stability ratio of 1.60 to reject pulsatile shear artifacts.</li>
@@ -86,20 +87,29 @@
       </aside>
     </section>
 
+    <!-- Clear Concept -> CAD -> Suspension -> COMSOL FEA Flow -->
     <section class="space-y-4">
-      <h2 class="text-xl font-bold text-slate-900 dark:text-white">COMSOL FEA & Biomechanical Modeling Figures</h2>
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white">Sensing Principle, CAD Architecture & COMSOL FEA</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-          <img src="../assets/projects/mems-comsol.jpg" alt="COMSOL Z-Axis Displacement"
-               onerror="this.src='https://placehold.co/800x500/0f172a/94a3b8?text=Figure+1:+Serpentine+Spring+Z-Axis+FEA+Displacement'"
-               class="w-full h-52 object-contain bg-white p-2" />
-          <p class="p-3 text-xs text-slate-600 dark:text-slate-400">COMSOL Multiphysics Z axis displacement distribution under 10 &mu;N static loading for the serpentine suspension.</p>
+          <img src="../assets/projects/MEMS_04_Tissue_Indentation_Principle.png" alt="Coaxial Indentation Sensing Principle"
+               class="w-full h-56 object-contain bg-white p-2" />
+          <p class="p-3 text-xs text-slate-600 dark:text-slate-400">1. Differential coaxial indentation sensing principle comparing the outer reference ring and central sensing pin deflection.</p>
         </div>
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-          <img src="../assets/projects/mems-plaque-curve.jpg" alt="Arterial Indentation Force Contrast"
-               onerror="this.src='https://placehold.co/800x500/0f172a/94a3b8?text=Figure+2:+Healthy+vs+Calcified+Plaque+Force+Curve'"
-               class="w-full h-52 object-contain bg-white p-2" />
-          <p class="p-3 text-xs text-slate-600 dark:text-slate-400">Contact force versus indentation depth benchmark across healthy (50 kPa), fibrotic, and calcified (200 kPa) arterial tissue.</p>
+          <img src="../assets/projects/MEMS_01_Coaxial_Probe_CAD.png" alt="Coaxial MEMS Probe 3D CAD"
+               class="w-full h-56 object-contain bg-white p-2" />
+          <p class="p-3 text-xs text-slate-600 dark:text-slate-400">2. 3D CAD model of the coaxial capacitive MEMS tactile probe housing and central sensing tip.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <img src="../assets/projects/MEMS_06_Sensor_3Parts_Assembly.png" alt="Serpentine Silicon Suspension 3D CAD"
+               class="w-full h-56 object-contain bg-black p-2" />
+          <p class="p-3 text-xs text-slate-600 dark:text-slate-400">3. 3D CAD cutaway showing the four serpentine silicon springs suspending the 100 &mu;m central sensing pin.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <img src="../assets/projects/MEMS_03_Serpentine_COMSOL_FEA.png" alt="COMSOL Serpentine Spring Displacement"
+               class="w-full h-56 object-contain bg-white p-2" />
+          <p class="p-3 text-xs text-slate-600 dark:text-slate-400">4. COMSOL Multiphysics Z axis displacement simulation of the serpentine silicon suspension under 10 &mu;N axial load.</p>
         </div>
       </div>
     </section>
@@ -132,7 +142,7 @@
     const htmlEl = document.documentElement;
     const toggleBtn = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
-    if (localStorage.getItem('theme') === 'light') { htmlEl.classList.remove('dark'); themeIcon.className = 'fa-solid fa-moon'; }
+    if (localStorage.getItem('theme') === 'dark') { htmlEl.classList.add('dark'); themeIcon.className = 'fa-solid fa-sun'; }
     toggleBtn.addEventListener('click', () => {
       htmlEl.classList.toggle('dark');
       const isDark = htmlEl.classList.contains('dark');
